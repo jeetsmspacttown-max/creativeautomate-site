@@ -34,6 +34,15 @@ footer .wrap{display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
 .card-icon svg{width:20px;height:20px;color:#fff;}
 .c-green{background:#22c55e;}
 .c-blue{background:#3b82f6;}
+/* Services 3-column responsive grid & status badges */
+#services .grid{grid-template-columns:repeat(3,1fr)}
+.svc-meta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.badge-active{background:#e8f7ee;color:var(--brand-d);font-weight:700;padding:3px 9px;border-radius:999px;font-size:12px}
+.badge-soon{background:#f1f5f9;color:#64748b;font-weight:700;padding:5px 11px;border-radius:8px;font-size:12px;border:1px solid var(--line);cursor:not-allowed;display:inline-block}
+.btn-card{display:inline-block;padding:7px 14px;border-radius:8px;font-weight:600;font-size:13px;background:var(--brand);color:#fff}
+.btn-card:hover{background:var(--brand-d);text-decoration:none}
+@media(max-width:900px){#services .grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){#services .grid{grid-template-columns:1fr}}
 .c-orange{background:#f97316;}
 .c-purple{background:#a855f7;}
 .c-grey{background:#64748b;}
