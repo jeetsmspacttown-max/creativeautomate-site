@@ -1,32 +1,414 @@
-<!doctype html>
+import os
+import zipfile
+
+print("Files in cwd:", os.listdir('.'))
+
+html_code = """<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Creative Automate — WhatsApp, SMS, Rental &amp; AI Business Automation</title>
-  <meta name="description" content="Official WhatsApp Business API, SMS and voice campaigns, Rental Management System, and AI document reconciliation (ReconAI) for Indian businesses. Based in Kota, Rajasthan.">
+  <title>Creative Automate — WhatsApp API, Rental System, SMS &amp; ReconAI</title>
+  <meta name="description" content="Official WhatsApp Business API, Bulk &amp; Button WhatsApp Messaging, Rental Management System, SMS/Voice campaigns, and AI document reconciliation (ReconAI) for Indian businesses.">
+  <link rel="canonical" href="https://creativeautomate.in/">
+
+  <!-- Open Graph / WhatsApp Link Share Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Creative Automate">
+  <meta property="og:url" content="https://creativeautomate.in/">
+  <meta property="og:title" content="Creative Automate — Automate. Connect. Grow.">
+  <meta property="og:description" content="Official WhatsApp Business API, Rental Management System, Bulk SMS &amp; Voice, and ReconAI for businesses across India.">
+  <meta property="og:image" content="https://creativeautomate.in/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Creative Automate — Automate. Connect. Grow.">
+  <meta name="twitter:description" content="Official WhatsApp Business API, Rental Management System, Bulk SMS &amp; Voice, and ReconAI for businesses across India.">
+  <meta name="twitter:image" content="https://creativeautomate.in/og-image.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="32x32" href="/icon_32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/icon_180.png">
+
   <style>
-    /* Clean alignment & polish overrides */
+    :root {
+      --ca-navy: #0f172a;
+      --ca-navy-2: #111c33;
+      --ca-teal-deep: #134e4a;
+      --ca-teal: #14b8a6;
+      --ca-teal-dark: #0f766e;
+      --ca-green: #4ade80;
+      --ca-mint: #99f6e4;
+      --ca-surface: #f8fafc;
+      --ca-border: #e2e8f0;
+      --ca-ink: #0f172a;
+      --ca-muted: #475569;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: var(--ca-ink);
+      background: #ffffff;
+      margin: 0;
+    }
+
+    /* Sticky Header & Mobile Nav */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--ca-border);
+    }
+
     header .nav {
       display: flex;
       align-items: center;
+      gap: 16px;
+      min-height: 68px;
+      position: relative;
     }
+
+    header .links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+    }
+
+    header .links a {
+      font-size: 14px;
+      font-weight: 500;
+      color: #334155;
+      text-decoration: none;
+      transition: color 0.15s ease;
+    }
+
+    header .links a:hover {
+      color: var(--ca-teal-dark);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: #f1f5f9;
+      border: 1px solid var(--ca-border);
+      border-radius: 10px;
+      width: 40px;
+      height: 40px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      color: var(--ca-navy);
+      padding: 0;
+    }
+
+    @media (max-width: 920px) {
+      .menu-toggle {
+        display: inline-flex;
+      }
+      header .links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        background: #ffffff;
+        border-bottom: 1px solid var(--ca-border);
+        box-shadow: 0 16px 32px rgba(15, 23, 42, 0.08);
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 16px 24px 20px;
+        gap: 14px;
+      }
+      header .links.is-open {
+        display: flex;
+      }
+    }
+
+    /* Brand Dark Navy-Teal Hero */
+    .hero-banner {
+      background: radial-gradient(circle at 85% 20%, rgba(20, 184, 166, 0.22) 0%, transparent 45%),
+                  linear-gradient(135deg, #0f172a 0%, #112a38 52%, #134e4a 100%);
+      color: #ffffff;
+      padding: 64px 0 68px;
+      border-bottom: 1px solid rgba(153, 246, 228, 0.14);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    @media (max-width: 920px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+      .hero-banner {
+        padding: 48px 0 52px;
+      }
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(20, 184, 166, 0.16);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      color: #99f6e4;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 18px;
+    }
+
+    .hero-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 8px #4ade80;
+    }
+
+    .hero-banner h1 {
+      color: #ffffff;
+      font-size: clamp(30px, 4vw, 46px);
+      line-height: 1.14;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      margin: 0 0 16px;
+    }
+
+    .hero-banner h1 span {
+      background: linear-gradient(90deg, #4ade80, #2dd4bf);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-lead {
+      color: #cbd5e1;
+      font-size: 16.5px;
+      line-height: 1.65;
+      margin: 0 0 26px;
+      max-width: 580px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-emerald {
+      background: linear-gradient(135deg, #22c55e 0%, #14b8a6 100%);
+      color: #06281e !important;
+      border: none;
+      font-weight: 700;
+      padding: 12px 22px;
+      border-radius: 10px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px rgba(20, 184, 166, 0.28);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .btn-emerald:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px rgba(20, 184, 166, 0.38);
+    }
+
+    .btn-ghost-light {
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff !important;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      font-weight: 600;
+      padding: 12px 20px;
+      border-radius: 10px;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.15s ease;
+    }
+
+    .btn-ghost-light:hover {
+      background: rgba(255, 255, 255, 0.15);
+    }
+
+    /* Live Unified Panel Preview Card in Hero */
+    .panel-preview {
+      background: rgba(15, 23, 42, 0.78);
+      border: 1px solid rgba(153, 246, 228, 0.22);
+      border-radius: 16px;
+      padding: 20px;
+      box-shadow: 0 24px 48px rgba(2, 6, 23, 0.45);
+      backdrop-filter: blur(12px);
+    }
+
+    .panel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 14px;
+      margin-bottom: 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .panel-dots {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .panel-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.25);
+    }
+
+    .panel-dots span:first-child { background: #f87171; }
+    .panel-dots span:nth-child(2) { background: #fbbf24; }
+    .panel-dots span:nth-child(3) { background: #4ade80; }
+
+    .panel-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: #99f6e4;
+      letter-spacing: 0.02em;
+    }
+
+    .panel-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      text-decoration: none;
+      color: #ffffff;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .panel-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .panel-item:hover {
+      border-color: rgba(74, 222, 128, 0.45);
+      background: rgba(255, 255, 255, 0.09);
+    }
+
+    .panel-item-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #ffffff;
+      margin: 0 0 2px;
+    }
+
+    .panel-item-sub {
+      font-size: 12px;
+      color: #94a3b8;
+      margin: 0;
+    }
+
+    .panel-status {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(74, 222, 128, 0.16);
+      color: #4ade80;
+      border: 1px solid rgba(74, 222, 128, 0.3);
+      white-space: nowrap;
+    }
+
+    /* Industries & Trust Strip */
+    .trust-strip {
+      background: #f8fafc;
+      border-bottom: 1px solid var(--ca-border);
+      padding: 16px 0;
+    }
+
+    .trust-strip-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      font-size: 13px;
+      color: #475569;
+    }
+
+    .trust-strip-title {
+      font-weight: 700;
+      color: var(--ca-navy);
+      text-transform: uppercase;
+      font-size: 11.5px;
+      letter-spacing: 0.06em;
+    }
+
+    .trust-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 18px;
+      align-items: center;
+      font-weight: 500;
+    }
+
+    .trust-tags span::before {
+      content: "✓ ";
+      color: #0f766e;
+      font-weight: 700;
+    }
+
+    /* Services, How It Works & Contact Cards Alignment */
     #services .grid,
     #how .grid,
     #contact .grid {
       align-items: stretch;
     }
+
     #services .card,
     #how .card,
     #contact .card {
       display: flex;
       flex-direction: column;
       height: 100%;
+      border-radius: 14px;
+      border: 1px solid var(--ca-border);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
     }
+
+    #services .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
+      border-color: #cbd5e1;
+    }
+
     .svc-card-head {
       display: flex;
       align-items: center;
@@ -34,70 +416,246 @@
       gap: 12px;
       margin-bottom: 16px;
     }
+
     .svc-card-head-left {
       display: flex;
       align-items: center;
       gap: 14px;
       min-width: 0;
     }
+
     .svc-icon {
-      width: 52px;
-      height: 52px;
+      width: 50px;
+      height: 50px;
       border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
     }
+
     .svc-icon svg {
-      width: 28px;
-      height: 28px;
+      width: 26px;
+      height: 26px;
     }
+
+    .card-body-grow {
+      flex: 1 1 auto;
+    }
+
+    .card-action-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px solid #f1f5f9;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #0f766e;
+      text-decoration: none;
+    }
+
+    .card-action-link:hover {
+      color: #0f172a;
+    }
+
+    /* Unified Brand Feature Bands */
     .feature-band-section {
       padding-top: 0;
-      padding-bottom: 24px;
+      padding-bottom: 22px;
     }
+
     .feature-band-section:last-of-type {
       padding-bottom: 56px;
     }
+
     .band {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 28px;
       flex-wrap: wrap;
+      border-radius: 16px;
+      padding: 32px 34px;
     }
+
     .band-copy {
-      flex: 1 1 420px;
+      flex: 1 1 440px;
       min-width: 260px;
     }
+
+    .band-eyebrow {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
     .band-copy h2 {
       margin-top: 0;
       margin-bottom: 8px;
     }
+
     .band-copy p {
       margin: 0;
+      line-height: 1.6;
     }
-    .band .btn {
+
+    .band .btn,
+    .band .btn-emerald {
       flex-shrink: 0;
       white-space: nowrap;
     }
+
     .band-rental {
       background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%);
-      border: 1px solid rgba(45, 212, 191, 0.22);
+      border: 1px solid rgba(45, 212, 191, 0.25);
     }
-    .band-rental h2 {
+    .band-rental .band-eyebrow {
+      background: rgba(74, 222, 128, 0.16);
+      color: #4ade80;
+    }
+    .band-rental h2 { color: #ffffff; }
+    .band-rental p { color: #cbd5e1; }
+
+    .band-recon {
+      background: #0f172a;
+      border: 1px solid rgba(148, 163, 184, 0.2);
+    }
+    .band-recon .band-eyebrow {
+      background: rgba(20, 184, 166, 0.18);
+      color: #99f6e4;
+    }
+    .band-recon h2 { color: #ffffff; }
+    .band-recon p { color: #cbd5e1; }
+
+    .band-tools {
+      background: linear-gradient(135deg, #115e59 0%, #0f766e 100%);
+      border: 1px solid rgba(153, 246, 228, 0.25);
+    }
+    .band-tools .band-eyebrow {
+      background: rgba(255, 255, 255, 0.16);
       color: #ffffff;
     }
-    .band-rental p {
-      color: #cbd5e1;
+    .band-tools h2 { color: #ffffff; }
+    .band-tools p { color: #ccfbf1; }
+
+    /* FAQ Accordion */
+    .faq-section {
+      padding: 56px 0;
+      background: #f8fafc;
+      border-top: 1px solid var(--ca-border);
+      border-bottom: 1px solid var(--ca-border);
     }
+
+    .faq-list {
+      max-width: 820px;
+      margin: 24px auto 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      border: 1px solid var(--ca-border);
+      border-radius: 12px;
+      background: #ffffff;
+      padding: 16px 20px;
+    }
+
+    .faq-item summary {
+      font-weight: 700;
+      font-size: 15px;
+      color: var(--ca-navy);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-item summary::after {
+      content: "+";
+      font-size: 20px;
+      font-weight: 600;
+      color: #0f766e;
+    }
+
+    .faq-item[open] summary::after {
+      content: "−";
+    }
+
+    .faq-item p {
+      margin: 12px 0 0;
+      font-size: 14px;
+      line-height: 1.6;
+      color: #475569;
+    }
+
+    /* Contact Dual Numbers */
+    .contact-line {
+      margin: 6px 0;
+      font-size: 14px;
+    }
+
+    .contact-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: #ccfbf1;
+      color: #0f766e;
+      margin-left: 4px;
+    }
+
     footer .wrap {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
       flex-wrap: wrap;
+    }
+
+    /* Floating WhatsApp Chat Button */
+    .wa-float {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 60;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #16a34a;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      box-shadow: 0 12px 28px rgba(22, 163, 74, 0.36);
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .wa-float:hover {
+      background: #15803d;
+      transform: translateY(-2px);
+    }
+
+    .wa-float svg {
+      width: 22px;
+      height: 22px;
+      flex-shrink: 0;
     }
   </style>
 </head>
@@ -106,7 +664,7 @@
     <div class="wrap nav">
       <a class="logo" href="/"><img src="/logo.png" alt="Creative Automate" style="height: 40px; width: auto; max-width: 250px; object-fit: contain;"></a>
       <div class="sp"></div>
-      <nav class="links">
+      <nav class="links" id="primaryNav">
         <a href="/#services">Services</a>
         <a href="/#rental">Rental System</a>
         <a href="/#reconai">ReconAI</a>
@@ -114,25 +672,89 @@
         <a href="/#how">How it works</a>
         <a href="/#contact">Contact</a>
       </nav>
-      <a class="btn btn-p" href="https://app.creativeautomate.in">Login</a>
+      <div class="nav-actions">
+        <a class="btn btn-p" href="https://app.creativeautomate.in">Login</a>
+        <button class="menu-toggle" type="button" aria-label="Toggle Menu" aria-expanded="false" onclick="var n=document.getElementById('primaryNav');n.classList.toggle('is-open');this.setAttribute('aria-expanded',n.classList.contains('is-open'));">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+        </button>
+      </div>
     </div>
   </header>
 
   <main>
-    <div class="wrap hero">
-      <span class="pill">Kota, Rajasthan &middot; Serving businesses across India</span>
-      <h1>Automate your customer messaging<br>and your paperwork.</h1>
-      <p>One login for Official WhatsApp API, SMS and Voice campaigns, Rental Management, and ReconAI — which reads weighbridge slips, bills and bilty and gives you a matched Excel report.</p>
-      <div class="cta">
-        <a class="btn btn-p" href="https://wa.me/919468894759?text=Hi%2C%20I%20want%20a%20demo%20of%20Creative%20Automate">Get a free demo on WhatsApp</a>
-        <a class="btn" href="#services">See services</a>
+    <!-- Upgraded Brand Hero -->
+    <section class="hero-banner">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="hero-pill"><span class="hero-dot"></span> Kota, Rajasthan &middot; Serving businesses across India</span>
+          <h1>Automate your <span>customer messaging</span>, rentals &amp; paperwork.</h1>
+          <p class="hero-lead">One unified ecosystem for Official WhatsApp Business API, Bulk &amp; Button Campaigns, Rental Management System, SMS/Voice, and ReconAI — built to save hours of manual work every day.</p>
+          <div class="hero-actions">
+            <a class="btn-emerald" href="https://wa.me/919649294759?text=Hi%20Ajeet%2C%20I%20want%20a%20demo%20of%20Creative%20Automate" target="_blank" rel="noopener">Get Free Demo on WhatsApp &rarr;</a>
+            <a class="btn-ghost-light" href="#services">Explore All Services</a>
+          </div>
+        </div>
+
+        <div class="panel-preview" aria-label="Creative Automate Live Ecosystem">
+          <div class="panel-top">
+            <div class="panel-dots"><span></span><span></span><span></span></div>
+            <span class="panel-label">Creative Automate &middot; Live Suite</span>
+          </div>
+
+          <a class="panel-item" href="https://app.creativeautomate.in" target="_blank" rel="noopener">
+            <div>
+              <p class="panel-item-title">WhatsApp Business API</p>
+              <p class="panel-item-sub">Interactive buttons, templates &amp; team inbox</p>
+            </div>
+            <span class="panel-status">Active</span>
+          </a>
+
+          <a class="panel-item" href="https://rental.creativeautomate.in" target="_blank" rel="noopener">
+            <div>
+              <p class="panel-item-title">Rental Management System</p>
+              <p class="panel-item-sub">Bookings, dates, stock &amp; payment tracking</p>
+            </div>
+            <span class="panel-status">Live &rarr;</span>
+          </a>
+
+          <a class="panel-item" href="#reconai">
+            <div>
+              <p class="panel-item-title">ReconAI Slip Matcher</p>
+              <p class="panel-item-sub">Kanta slip, bill &amp; bilty to matched Excel</p>
+            </div>
+            <span class="panel-status">AI Ready</span>
+          </a>
+
+          <a class="panel-item" href="https://tools.creativeautomate.in/jpg-to-excel/" target="_blank" rel="noopener">
+            <div>
+              <p class="panel-item-title">JPG to Excel Converter</p>
+              <p class="panel-item-sub">Instant image &amp; bill table extraction</p>
+            </div>
+            <span class="panel-status">Open Tool</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Industries & Trust Strip -->
+    <div class="trust-strip">
+      <div class="wrap trust-strip-inner">
+        <span class="trust-strip-title">Trusted Across Sectors</span>
+        <div class="trust-tags">
+          <span>Automobile Dealerships</span>
+          <span>Rental &amp; Event Businesses</span>
+          <span>Mandis, Crushers &amp; Steel</span>
+          <span>Logistics &amp; Traders</span>
+          <span>Dedicated Kota Support</span>
+        </div>
       </div>
     </div>
 
+    <!-- My Services -->
     <section id="services">
       <div class="wrap">
         <h2>My Services</h2>
-        <p class="sub">Use what you need. Every service lives inside the same panel.</p>
+        <p class="sub">Use what you need. Every service is built for reliability and fast daily operations.</p>
         <div class="grid">
 
           <div class="card">
@@ -145,8 +767,11 @@
               </div>
               <span class="badge-active">Active</span>
             </div>
-            <h3>WhatsApp Messaging</h3>
-            <p>Send bulk &amp; template messages, manage WhatsApp business profile, and reply in Team Inbox.</p>
+            <div class="card-body-grow">
+              <h3>WhatsApp Messaging</h3>
+              <p>Send bulk &amp; interactive button messages, manage WhatsApp business profile, and reply in Team Inbox.</p>
+            </div>
+            <a class="card-action-link" href="https://wa.me/919649294759?text=Hi%20Ajeet%2C%20I%20want%20a%20demo%20of%20WhatsApp%20Messaging" target="_blank" rel="noopener">Get WhatsApp Demo &rarr;</a>
           </div>
 
           <div class="card">
@@ -157,35 +782,13 @@
                 </div>
                 <div class="tag" style="margin: 0;">Official</div>
               </div>
+              <span class="badge-active">Active</span>
             </div>
-            <h3>WhatsApp Business API</h3>
-            <p>Send from your verified business name and number through Meta's official Cloud API. Schedule approved message templates, manage opt-in lists, and track detailed number-wise delivery reports.</p>
-          </div>
-
-          <div class="card">
-            <div class="svc-card-head">
-              <div class="svc-card-head-left">
-                <div class="svc-icon" style="background: #ffedd5; color: #ea580c;">
-                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-                </div>
-                <div class="tag" style="margin: 0;">Messaging</div>
-              </div>
+            <div class="card-body-grow">
+              <h3>WhatsApp Business API</h3>
+              <p>Send from your verified business name and number through Meta's official Cloud API. Schedule approved templates, manage opt-ins, and track delivery reports.</p>
             </div>
-            <h3>SMS &amp; Voice calls</h3>
-            <p>DLT-ready SMS with your sender ID, and recorded voice calls for announcements and reminders.</p>
-          </div>
-
-          <div class="card">
-            <div class="svc-card-head">
-              <div class="svc-card-head-left">
-                <div class="svc-icon" style="background: #f3e8ff; color: #9333ea;">
-                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/><path d="M12 7c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4z"/></svg>
-                </div>
-                <div class="tag" style="margin: 0;">AI</div>
-              </div>
-            </div>
-            <h3>ReconAI</h3>
-            <p>Kanta slip, bill, bilty — AI se match, seedha Excel. Built for traders, mandis, crushers, scrap, steel, cement and logistics.</p>
+            <a class="card-action-link" href="https://app.creativeautomate.in" target="_blank" rel="noopener">Login to API Panel &rarr;</a>
           </div>
 
           <div class="card">
@@ -198,8 +801,43 @@
               </div>
               <span class="badge-active">Active</span>
             </div>
-            <h3>Rental System</h3>
-            <p>Bookings, dates, item availability and payment tracking — manage customer rentals, invoices and pending dues smoothly.</p>
+            <div class="card-body-grow">
+              <h3>Rental System</h3>
+              <p>Bookings, dates, item availability and payment tracking — manage customer rentals, invoices and pending dues smoothly.</p>
+            </div>
+            <a class="card-action-link" href="https://rental.creativeautomate.in" target="_blank" rel="noopener">Open Rental Portal &rarr;</a>
+          </div>
+
+          <div class="card">
+            <div class="svc-card-head">
+              <div class="svc-card-head-left">
+                <div class="svc-icon" style="background: #f3e8ff; color: #9333ea;">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/><path d="M12 7c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4z"/></svg>
+                </div>
+                <div class="tag" style="margin: 0;">AI</div>
+              </div>
+            </div>
+            <div class="card-body-grow">
+              <h3>ReconAI</h3>
+              <p>Kanta slip, bill, bilty — AI se match, seedha Excel. Built for traders, mandis, crushers, scrap, steel, cement and logistics.</p>
+            </div>
+            <a class="card-action-link" href="#reconai">See ReconAI Details &rarr;</a>
+          </div>
+
+          <div class="card">
+            <div class="svc-card-head">
+              <div class="svc-card-head-left">
+                <div class="svc-icon" style="background: #ffedd5; color: #ea580c;">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                </div>
+                <div class="tag" style="margin: 0;">Messaging</div>
+              </div>
+            </div>
+            <div class="card-body-grow">
+              <h3>SMS &amp; Voice calls</h3>
+              <p>DLT-ready SMS with your sender ID, and recorded voice calls for announcements, alerts and payment reminders.</p>
+            </div>
+            <a class="card-action-link" href="https://wa.me/919649294759?text=Hi%20Ajeet%2C%20I%20want%20details%20for%20Bulk%20SMS%20%26%20Voice%20Calls" target="_blank" rel="noopener">Enquire on WhatsApp &rarr;</a>
           </div>
 
           <div class="card">
@@ -211,83 +849,119 @@
                 <div class="tag" style="margin: 0;">Custom</div>
               </div>
             </div>
-            <h3>Business automation</h3>
-            <p>Lead capture, follow-ups, reports and workflows built around how your team already works.</p>
+            <div class="card-body-grow">
+              <h3>Business automation</h3>
+              <p>Lead capture, follow-ups, reports and custom software workflows built around how your team already works.</p>
+            </div>
+            <a class="card-action-link" href="https://wa.me/919649294759?text=Hi%20Ajeet%2C%20I%20need%20a%20custom%20business%20automation%20solution" target="_blank" rel="noopener">Discuss Requirement &rarr;</a>
           </div>
 
         </div>
       </div>
     </section>
 
+    <!-- Cohesive Brand Feature Bands -->
     <section id="rental" class="feature-band-section">
       <div class="wrap">
         <div class="band band-rental">
           <div class="band-copy">
+            <span class="band-eyebrow">Operations &amp; Billing Portal</span>
             <h2>Rental System</h2>
             <p>Manage bookings, rental dates, product availability, customer records, and payment tracking from one dedicated dashboard built for rental businesses.</p>
           </div>
-          <a class="btn btn-p" href="https://rental.creativeautomate.in" target="_blank" rel="noopener">Open Rental System &rarr;</a>
+          <a class="btn-emerald" href="https://rental.creativeautomate.in" target="_blank" rel="noopener">Open Rental System &rarr;</a>
         </div>
       </div>
     </section>
 
     <section id="reconai" class="feature-band-section">
       <div class="wrap">
-        <div class="band">
+        <div class="band band-recon">
           <div class="band-copy">
+            <span class="band-eyebrow">AI Document Reconciliation</span>
             <h2>ReconAI</h2>
             <p>Upload weighbridge (kanta) slips, purchase / sale bills and bilty. ReconAI reads them, matches each trip, flags mismatches for review and gives you a final Excel — handwritten and thermal-printer slips included.</p>
           </div>
-          <a class="btn btn-p" href="https://wa.me/919468894759?text=Hi%2C%20I%20want%20a%20ReconAI%20demo">Book a ReconAI demo</a>
+          <a class="btn btn-p" href="https://wa.me/919649294759?text=Hi%20Ajeet%2C%20I%20want%20a%20ReconAI%20demo" target="_blank" rel="noopener">Book a ReconAI demo</a>
         </div>
       </div>
     </section>
 
     <section id="tools" class="feature-band-section" style="padding-bottom: 56px;">
       <div class="wrap">
-        <div class="band" style="background: linear-gradient(135deg, #ea580c 0%, #9a3412 100%);">
+        <div class="band band-tools">
           <div class="band-copy">
+            <span class="band-eyebrow">Instant AI Utility</span>
             <h2>JPG to Excel Tool</h2>
-            <p style="color: #ffedd5;">Instantly convert your images, bills, and tables into editable Excel spreadsheets using AI. Simple, fast, and accurate.</p>
+            <p>Instantly convert your images, bills, and tables into editable Excel spreadsheets using AI. Simple, fast, and accurate.</p>
           </div>
-          <a class="btn" style="background: #fff; color: #9a3412; border-color: #fff; font-weight: bold;" href="https://tools.creativeautomate.in/jpg-to-excel/" target="_blank" rel="noopener">Try JPG to Excel &rarr;</a>
+          <a class="btn" style="background: #ffffff; color: #0f172a; border-color: #ffffff; font-weight: 700;" href="https://tools.creativeautomate.in/jpg-to-excel/" target="_blank" rel="noopener">Try JPG to Excel &rarr;</a>
         </div>
       </div>
     </section>
 
+    <!-- How It Works -->
     <section id="how">
       <div class="wrap">
         <h2>How it works</h2>
         <p class="sub">Simple for you, automatic for us.</p>
         <div class="grid steps">
           <div class="card">
-            <h3>Get your login</h3>
+            <h3>1. Get your login</h3>
             <p>We create your account and switch on the services you choose.</p>
           </div>
           <div class="card">
-            <h3>Upload &amp; submit</h3>
+            <h3>2. Upload &amp; submit</h3>
             <p>Upload your data or documents, write your message, pick a time.</p>
           </div>
           <div class="card">
-            <h3>We run it</h3>
+            <h3>3. We run it</h3>
             <p>Campaigns go out on schedule; documents are read and matched by AI.</p>
           </div>
           <div class="card">
-            <h3>Reports &amp; refunds</h3>
-            <p>Track detailed delivery status and download reports. Failed messages are credited back.</p>
+            <h3>4. Reports &amp; tracking</h3>
+            <p>Track detailed delivery status, rental payments, and download Excel reports.</p>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- FAQ Section -->
+    <section id="faq" class="faq-section">
+      <div class="wrap">
+        <h2>Frequently Asked Questions</h2>
+        <p class="sub">Quick answers before you get started.</p>
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>WhatsApp Marketing aur Official WhatsApp Business API mein kya farq hai?</summary>
+            <p>Bulk &amp; Button WhatsApp Marketing tezi se promotional campaigns aur interactive CTA buttons bhejne ke liye ideal hai, jabki Official WhatsApp Business API aapke apne verified business number se Meta-approved Utility, OTP aur Marketing templates bhejne ke liye use hota hai.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Kya Rental System mobile aur computer dono par chalta hai?</summary>
+            <p>Haan, <strong>rental.creativeautomate.in</strong> poori tarah cloud-based aur mobile-friendly hai. Aap dukaan ke PC ya apne smartphone se bookings, return dates aur pending payments live check kar sakte hain.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Kya ReconAI handwritten aur thermal-printer kanta slips padh leta hai?</summary>
+            <p>Bilkul. ReconAI ko Indian mandis, crushers, steel, cement aur logistics ke real bills, bilty aur thermal/handwritten weighbridge slips ko read karke unka data Excel mein match karne ke liye train kiya gaya hai.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Account activation mein kitna samay lagta hai?</summary>
+            <p>Bulk WhatsApp, Rental System aur JPG to Excel ka login setup complete hone ke baad usi din (usually 1–2 ghante mein) activate ho jata hai.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section with Both Numbers -->
     <section id="contact" class="contact">
       <div class="wrap">
         <h2>Contact</h2>
-        <p class="sub">Talk to us for a demo, pricing or a custom requirement.</p>
+        <p class="sub">Talk to us for a demo or a custom requirement.</p>
         <div class="grid">
           <div class="card">
-            <h3>WhatsApp / Call</h3>
-            <p><a href="https://wa.me/919468894759">+91 94688 94759</a></p>
+            <h3>Sales &amp; Support (Ajeet Singh)</h3>
+            <p class="contact-line"><a href="https://wa.me/919649294759" target="_blank" rel="noopener">+91 96492 94759</a> <span class="contact-tag">Sales</span></p>
+            <p class="contact-line"><a href="https://wa.me/919468894759" target="_blank" rel="noopener">+91 94688 94759</a> <span class="contact-tag">Support</span></p>
           </div>
           <div class="card">
             <h3>Email</h3>
@@ -299,7 +973,8 @@
           </div>
           <div class="card">
             <h3>Already a customer?</h3>
-            <p><a href="https://app.creativeautomate.in">Login to your panel &rarr;</a></p>
+            <p class="contact-line"><a href="https://app.creativeautomate.in">Messaging &amp; API Panel &rarr;</a></p>
+            <p class="contact-line"><a href="https://rental.creativeautomate.in" target="_blank" rel="noopener">Rental System Portal &rarr;</a></p>
           </div>
         </div>
       </div>
@@ -308,9 +983,25 @@
 
   <footer>
     <div class="wrap">
-      <span>&copy; 2026 Creative Automate<br>26, Suman Vihar First, Bundi Road, Kunadi, Kota, Rajasthan 324008, India &middot; +91 94688 94759 &middot; <a href="mailto:contact@creativeautomate.in">contact@creativeautomate.in</a></span>
+      <span>&copy; 2026 Creative Automate<br>26, Suman Vihar First, Bundi Road, Kunadi, Kota, Rajasthan 324008, India &middot; Sales: +91 96492 94759 &middot; Support: +91 94688 94759 &middot; <a href="mailto:contact@creativeautomate.in">contact@creativeautomate.in</a></span>
       <span><a href="/privacy.html">Privacy Policy</a> &middot; <a href="/terms.html">Terms</a> &middot; <a href="/data-deletion.html">Data Deletion</a></span>
     </div>
   </footer>
+
+  <!-- Sticky WhatsApp Chat Button -->
+  <a class="wa-float" href="https://wa.me/919649294759?text=Hi%20Ajeet%2C%20I%20visited%20creativeautomate.in%20and%20want%20more%20details" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.76.459 3.479 1.331 4.996L2 22l5.176-1.358a9.927 9.927 0 0 0 4.855 1.266h.004c5.515 0 9.969-4.454 9.969-9.97 0-2.663-1.037-5.167-2.92-7.05A9.903 9.903 0 0 0 12.031 2zm5.822 14.274c-.245.69-1.425 1.318-1.976 1.4-.507.075-1.148.107-1.852-.116-.427-.135-.975-.317-1.678-.62-2.952-1.274-4.88-4.245-5.028-4.442-.147-.197-1.2-1.597-1.2-3.046 0-1.449.76-2.162 1.03-2.457.27-.295.589-.369.786-.369.196 0 .393.002.565.01.181.009.424-.069.663.506.245.59.835 2.039.908 2.187.074.147.123.319.025.516-.099.197-.148.319-.295.491-.148.172-.31.385-.442.517-.147.147-.301.307-.129.602.172.295.764 1.26 1.64 2.041 1.127 1.004 2.077 1.316 2.372 1.463.295.148.467.123.639-.074.172-.197.737-.86.934-1.155.197-.295.393-.246.663-.147.27.098 1.719.811 2.014.958.295.148.491.221.565.344.073.123.073.713-.172 1.403z"/></svg>
+    <span>Chat on WhatsApp</span>
+  </a>
 </body>
 </html>
+"""
+
+with open("index.html", "w", encoding="utf-8") as f:
+    f.write(html_code)
+
+assert "pricing" not in html_code.lower(), "Found pricing reference!"
+assert "https://rental.creativeautomate.in" in html_code
+assert "9649294759" in html_code
+assert "9468894759" in html_code
+print("Verified clean index.html saved successfully without pricing. Size:", len(html_code))
