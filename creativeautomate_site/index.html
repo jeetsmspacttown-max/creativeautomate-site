@@ -1,4 +1,4 @@
-html_code = """<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
@@ -978,15 +978,3 @@ html_code = """<!doctype html>
   </a>
 </body>
 </html>
-"""
-
-with open("index.html", "w", encoding="utf-8") as f:
-    f.write(html_code)
-
-assert html_code.startswith("<!doctype html>")
-assert html_code.strip().endswith("</html>")
-assert "9649294759" not in html_code
-assert "96492" not in html_code
-assert "9468894759" in html_code
-assert "pricing" not in html_code.lower()
-print("Verified index.html clean! Bytes:", len(html_code))
