@@ -1,119 +1,316 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Creative Automate — WhatsApp, SMS & AI Business Automation</title>
-<meta name="description" content="Official WhatsApp Business API, SMS and voice campaigns plus AI document reconciliation (ReconAI) for Indian businesses. Based in Kota, Rajasthan.">
-<link rel="stylesheet" href="/style.css">
-<link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="icon" type="image/png" sizes="32x32" href="/icon_32.png">
-<link rel="apple-touch-icon" sizes="180x180" href="/icon_180.png">
-</head><body>
-<header><div class="wrap nav">
-<a class="logo" href="/"><img src="/logo.png" alt="Creative Automate" style="height: 40px; width: auto; max-width: 250px; object-fit: contain;"></a><div class="sp"></div>
-<nav class="links"><a href="/#services">Services</a><a href="/#whatsapp-marketing">WhatsApp Marketing</a><a href="/#reconai">ReconAI</a><a href="/#tools">JPG to Excel</a><a href="/#how">How it works</a><a href="/#contact">Contact</a></nav>
-<a class="btn btn-p" href="https://app.creativeautomate.in">Login</a></div></header>
-<main>
-<div class="wrap hero"><span class="pill">Kota, Rajasthan &middot; Serving businesses across India</span>
-<h1>Automate your customer messaging<br>and your paperwork.</h1>
-<p>One login for Official WhatsApp API, SMS and Voice campaigns — and ReconAI, which reads weighbridge slips, bills and bilty and gives you a matched Excel report.</p>
-<div class="cta"><a class="btn btn-p" href="https://wa.me/919468894759?text=Hi%2C%20I%20want%20a%20demo%20of%20Creative%20Automate">Get a free demo on WhatsApp</a><a class="btn" href="#services">See services</a></div></div>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Creative Automate — WhatsApp, SMS, Rental &amp; AI Business Automation</title>
+  <meta name="description" content="Official WhatsApp Business API, SMS and voice campaigns, Rental Management System, and AI document reconciliation (ReconAI) for Indian businesses. Based in Kota, Rajasthan.">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/icon_32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/icon_180.png">
+  <style>
+    /* Clean alignment & polish overrides */
+    header .nav {
+      display: flex;
+      align-items: center;
+    }
+    #services .grid,
+    #how .grid,
+    #contact .grid {
+      align-items: stretch;
+    }
+    #services .card,
+    #how .card,
+    #contact .card {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+    .svc-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .svc-card-head-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+    .svc-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .svc-icon svg {
+      width: 28px;
+      height: 28px;
+    }
+    .feature-band-section {
+      padding-top: 0;
+      padding-bottom: 24px;
+    }
+    .feature-band-section:last-of-type {
+      padding-bottom: 56px;
+    }
+    .band {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+    .band-copy {
+      flex: 1 1 420px;
+      min-width: 260px;
+    }
+    .band-copy h2 {
+      margin-top: 0;
+      margin-bottom: 8px;
+    }
+    .band-copy p {
+      margin: 0;
+    }
+    .band .btn {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+    .band-rental {
+      background: linear-gradient(135deg, #0f172a 0%, #134e4a 100%);
+      border: 1px solid rgba(45, 212, 191, 0.22);
+    }
+    .band-rental h2 {
+      color: #ffffff;
+    }
+    .band-rental p {
+      color: #cbd5e1;
+    }
+    footer .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="/"><img src="/logo.png" alt="Creative Automate" style="height: 40px; width: auto; max-width: 250px; object-fit: contain;"></a>
+      <div class="sp"></div>
+      <nav class="links">
+        <a href="/#services">Services</a>
+        <a href="/#rental">Rental System</a>
+        <a href="/#reconai">ReconAI</a>
+        <a href="/#tools">JPG to Excel</a>
+        <a href="/#how">How it works</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+      <a class="btn btn-p" href="https://app.creativeautomate.in">Login</a>
+    </div>
+  </header>
 
-<section id="services"><div class="wrap"><h2>My Services</h2><p class="sub">Use what you need. Every service lives inside the same panel.</p>
-<div class="grid">
+  <main>
+    <div class="wrap hero">
+      <span class="pill">Kota, Rajasthan &middot; Serving businesses across India</span>
+      <h1>Automate your customer messaging<br>and your paperwork.</h1>
+      <p>One login for Official WhatsApp API, SMS and Voice campaigns, Rental Management, and ReconAI — which reads weighbridge slips, bills and bilty and gives you a matched Excel report.</p>
+      <div class="cta">
+        <a class="btn btn-p" href="https://wa.me/919468894759?text=Hi%2C%20I%20want%20a%20demo%20of%20Creative%20Automate">Get a free demo on WhatsApp</a>
+        <a class="btn" href="#services">See services</a>
+      </div>
+    </div>
 
-<div class="card">
-<div style="display: flex; align-items: center; gap: 14px; margin-bottom: 16px;">
-<div style="width: 52px; height: 52px; border-radius: 12px; background: #dcfce7; color: #16a34a; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-<svg style="width: 28px; height: 28px;" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.76.459 3.479 1.331 4.996L2 22l5.176-1.358a9.927 9.927 0 0 0 4.855 1.266h.004c5.515 0 9.969-4.454 9.969-9.97 0-2.663-1.037-5.167-2.92-7.05A9.903 9.903 0 0 0 12.031 2zm5.822 14.274c-.245.69-1.425 1.318-1.976 1.4-.507.075-1.148.107-1.852-.116-.427-.135-.975-.317-1.678-.62-2.952-1.274-4.88-4.245-5.028-4.442-.147-.197-1.2-1.597-1.2-3.046 0-1.449.76-2.162 1.03-2.457.27-.295.589-.369.786-.369.196 0 .393.002.565.01.181.009.424-.069.663.506.245.59.835 2.039.908 2.187.074.147.123.319.025.516-.099.197-.148.319-.295.491-.148.172-.31.385-.442.517-.147.147-.301.307-.129.602.172.295.764 1.26 1.64 2.041 1.127 1.004 2.077 1.316 2.372 1.463.295.148.467.123.639-.074.172-.197.737-.86.934-1.155.197-.295.393-.246.663-.147.27.098 1.719.811 2.014.958.295.148.491.221.565.344.073.123.073.713-.172 1.403z"/></svg>
-</div>
-<div>
-<div class="tag" style="margin: 0;">WhatsApp</div>
-<span class="badge-active">Active</span>
-</div>
-</div>
-<h3>WhatsApp Messaging</h3>
-<p>Send bulk &amp; template messages, manage WhatsApp business profile, and reply in Team Inbox.</p>
-<div class="svc-meta">
-<span>Credits: <strong>Available</strong></span>
-<a class="btn-card" href="https://app.creativeautomate.in/panel/templates">Open &rarr;</a>
-</div>
-</div>
+    <section id="services">
+      <div class="wrap">
+        <h2>My Services</h2>
+        <p class="sub">Use what you need. Every service lives inside the same panel.</p>
+        <div class="grid">
 
-<div class="card">
-<div style="display: flex; align-items: center; gap: 14px; margin-bottom: 16px;">
-<div style="width: 52px; height: 52px; border-radius: 12px; background: #dbeafe; color: #2563eb; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-<svg style="width: 28px; height: 28px;" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
-</div>
-<div class="tag" style="margin: 0; margin-top: 4px;">Official</div>
-</div>
-<h3>WhatsApp Business API</h3><p>Send from your verified business name and number through Meta's official Cloud API. Schedule approved message templates, manage opt-in lists, and track detailed number-wise delivery reports.</p></div>
+          <div class="card">
+            <div class="svc-card-head">
+              <div class="svc-card-head-left">
+                <div class="svc-icon" style="background: #dcfce7; color: #16a34a;">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.76.459 3.479 1.331 4.996L2 22l5.176-1.358a9.927 9.927 0 0 0 4.855 1.266h.004c5.515 0 9.969-4.454 9.969-9.97 0-2.663-1.037-5.167-2.92-7.05A9.903 9.903 0 0 0 12.031 2zm5.822 14.274c-.245.69-1.425 1.318-1.976 1.4-.507.075-1.148.107-1.852-.116-.427-.135-.975-.317-1.678-.62-2.952-1.274-4.88-4.245-5.028-4.442-.147-.197-1.2-1.597-1.2-3.046 0-1.449.76-2.162 1.03-2.457.27-.295.589-.369.786-.369.196 0 .393.002.565.01.181.009.424-.069.663.506.245.59.835 2.039.908 2.187.074.147.123.319.025.516-.099.197-.148.319-.295.491-.148.172-.31.385-.442.517-.147.147-.301.307-.129.602.172.295.764 1.26 1.64 2.041 1.127 1.004 2.077 1.316 2.372 1.463.295.148.467.123.639-.074.172-.197.737-.86.934-1.155.197-.295.393-.246.663-.147.27.098 1.719.811 2.014.958.295.148.491.221.565.344.073.123.073.713-.172 1.403z"/></svg>
+                </div>
+                <div class="tag" style="margin: 0;">WhatsApp</div>
+              </div>
+              <span class="badge-active">Active</span>
+            </div>
+            <h3>WhatsApp Messaging</h3>
+            <p>Send bulk &amp; template messages, manage WhatsApp business profile, and reply in Team Inbox.</p>
+          </div>
 
-<div class="card">
-<div style="display: flex; align-items: center; gap: 14px; margin-bottom: 16px;">
-<div style="width: 52px; height: 52px; border-radius: 12px; background: #ffedd5; color: #ea580c; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-<svg style="width: 28px; height: 28px;" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
-</div>
-<div class="tag" style="margin: 0; margin-top: 4px;">Messaging</div>
-</div>
-<h3>SMS &amp; Voice calls</h3><p>DLT-ready SMS with your sender ID, and recorded voice calls for announcements and reminders.</p></div>
+          <div class="card">
+            <div class="svc-card-head">
+              <div class="svc-card-head-left">
+                <div class="svc-icon" style="background: #dbeafe; color: #2563eb;">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm-2 16l-4-4 1.41-1.41L10 14.17l6.59-6.59L18 9l-8 8z"/></svg>
+                </div>
+                <div class="tag" style="margin: 0;">Official</div>
+              </div>
+            </div>
+            <h3>WhatsApp Business API</h3>
+            <p>Send from your verified business name and number through Meta's official Cloud API. Schedule approved message templates, manage opt-in lists, and track detailed number-wise delivery reports.</p>
+          </div>
 
-<div class="card">
-<div style="display: flex; align-items: center; gap: 14px; margin-bottom: 16px;">
-<div style="width: 52px; height: 52px; border-radius: 12px; background: #f3e8ff; color: #9333ea; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-<svg style="width: 28px; height: 28px;" viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/><path d="M12 7c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4z"/></svg>
-</div>
-<div class="tag" style="margin: 0; margin-top: 4px;">AI</div>
-</div>
-<h3>ReconAI</h3><p>Kanta slip, bill, bilty — AI se match, seedha Excel. Built for traders, mandis, crushers, scrap, steel, cement and logistics.</p></div>
+          <div class="card">
+            <div class="svc-card-head">
+              <div class="svc-card-head-left">
+                <div class="svc-icon" style="background: #ffedd5; color: #ea580c;">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                </div>
+                <div class="tag" style="margin: 0;">Messaging</div>
+              </div>
+            </div>
+            <h3>SMS &amp; Voice calls</h3>
+            <p>DLT-ready SMS with your sender ID, and recorded voice calls for announcements and reminders.</p>
+          </div>
 
-<div class="card">
-<div style="display: flex; align-items: center; gap: 14px; margin-bottom: 16px;">
-<div style="width: 52px; height: 52px; border-radius: 12px; background: #fef3c7; color: #d97706; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-<svg style="width: 28px; height: 28px;" viewBox="0 0 24 24" fill="currentColor"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/></svg>
-</div>
-<div class="tag" style="margin: 0; margin-top: 4px;">Operations</div>
-</div>
-<h3>Rental System</h3>
-<p style="font-weight: 600; color: var(--ink); margin-bottom: 4px;">Bookings, dates and payment tracking</p>
-<p>Setting up — it will open here as soon as it is ready.</p>
-<div class="svc-meta">
-<span>Status: <strong>In Setup</strong></span>
-<span class="badge-soon" aria-disabled="true">Coming Soon</span>
-</div>
-</div>
+          <div class="card">
+            <div class="svc-card-head">
+              <div class="svc-card-head-left">
+                <div class="svc-icon" style="background: #f3e8ff; color: #9333ea;">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/><path d="M12 7c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4z"/></svg>
+                </div>
+                <div class="tag" style="margin: 0;">AI</div>
+              </div>
+            </div>
+            <h3>ReconAI</h3>
+            <p>Kanta slip, bill, bilty — AI se match, seedha Excel. Built for traders, mandis, crushers, scrap, steel, cement and logistics.</p>
+          </div>
 
-<div class="card">
-<div style="display: flex; align-items: center; gap: 14px; margin-bottom: 16px;">
-<div style="width: 52px; height: 52px; border-radius: 12px; background: #f1f5f9; color: #475569; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
-<svg style="width: 28px; height: 28px;" viewBox="0 0 24 24" fill="currentColor"><path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.06-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.06,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.49-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/></svg>
-</div>
-<div class="tag" style="margin: 0; margin-top: 4px;">Custom</div>
-</div>
-<h3>Business automation</h3><p>Lead capture, follow-ups, reports and workflows built around how your team already works.</p></div>
-</div></div></section>
+          <div class="card">
+            <div class="svc-card-head">
+              <div class="svc-card-head-left">
+                <div class="svc-icon" style="background: #ccfbf1; color: #0f766e;">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 4h-1V2h-2v2H8V2H6v2H5c-1.11 0-1.99.9-1.99 2L3 20c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 16H5V10h14v10zm0-12H5V6h14v2z"/></svg>
+                </div>
+                <div class="tag" style="margin: 0;">Operations</div>
+              </div>
+              <span class="badge-active">Active</span>
+            </div>
+            <h3>Rental System</h3>
+            <p>Bookings, dates, item availability and payment tracking — manage customer rentals, invoices and pending dues smoothly.</p>
+          </div>
 
-<section id="whatsapp-marketing" style="padding-top: 0;"><div class="wrap"><div class="band" style="background: linear-gradient(135deg, #15803d 0%, #0f7a37 100%);"><div><span class="pill" style="background: rgba(255,255,255,.16); color: #fff; margin-bottom: 10px;">WhatsApp Marketing</span><h2>Launch Broadcasts &amp; Approved Template Campaigns</h2><p style="color: #dcfce7;">Upload your customer Excel/CSV, pick an approved template or compose your campaign, and track real-time delivery reports.</p></div>
-<a class="btn" style="background: #fff; color: #0f7a37; border-color: #fff; font-weight: 700;" href="https://app.creativeautomate.in/panel/campaigns/new">Create WhatsApp Marketing Campaign &rarr;</a></div></div></section>
+          <div class="card">
+            <div class="svc-card-head">
+              <div class="svc-card-head-left">
+                <div class="svc-icon" style="background: #f1f5f9; color: #475569;">
+                  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.14,12.94c0.04-0.3,0.06-0.61,0.06-0.94c0-0.32-0.02-0.64-0.06-0.94l2.03-1.58c0.18-0.14,0.23-0.41,0.12-0.61 l-1.92-3.32c-0.12-0.22-0.37-0.29-0.59-0.22l-2.39,0.96c-0.5-0.38-1.03-0.7-1.62-0.94L14.4,2.81c-0.04-0.24-0.24-0.41-0.48-0.41 h-3.84c-0.24,0-0.43,0.17-0.47,0.41L9.25,5.35C8.66,5.59,8.12,5.92,7.63,6.29L5.24,5.33c-0.22-0.08-0.47,0-0.59,0.22L2.74,8.87 C2.62,9.08,2.66,9.34,2.86,9.48l2.03,1.58C4.84,11.36,4.8,11.69,4.8,12s0.02,0.64,0.06,0.94l-2.03,1.58 c-0.18,0.14-0.23,0.41-0.12,0.61l1.92,3.32c0.12,0.22,0.37,0.29,0.59,0.22l2.39-0.96c0.5,0.38,1.03,0.7,1.62,0.94l0.36,2.54 c0.05,0.24,0.24,0.41,0.48,0.41h3.84c0.24,0,0.44-0.17,0.47-0.41l0.36-2.54c0.59-0.24,1.13-0.56,1.62-0.94l2.39,0.96 c0.22,0.08,0.47,0,0.59-0.22l1.92-3.32c0.12-0.22,0.07-0.49-0.12-0.61L19.14,12.94z M12,15.6c-1.98,0-3.6-1.62-3.6-3.6 s1.62-3.6,3.6-3.6s3.6,1.62,3.6,3.6S13.98,15.6,12,15.6z"/></svg>
+                </div>
+                <div class="tag" style="margin: 0;">Custom</div>
+              </div>
+            </div>
+            <h3>Business automation</h3>
+            <p>Lead capture, follow-ups, reports and workflows built around how your team already works.</p>
+          </div>
 
-<section id="reconai"><div class="wrap"><div class="band"><div><h2>ReconAI</h2><p>Upload weighbridge (kanta) slips, purchase / sale bills and bilty. ReconAI reads them, matches each trip, flags mismatches for review and gives you a final Excel — handwritten and thermal-printer slips included.</p></div>
-<a class="btn btn-p" href="https://wa.me/919468894759?text=Hi%2C%20I%20want%20a%20ReconAI%20demo">Book a ReconAI demo</a></div></div></section>
+        </div>
+      </div>
+    </section>
 
-<section id="tools" style="padding-top: 0;"><div class="wrap"><div class="band" style="background: linear-gradient(135deg, #ea580c 0%, #9a3412 100%);"><div><h2>JPG to Excel Tool</h2><p style="color: #ffedd5;">Instantly convert your images, bills, and tables into editable Excel spreadsheets using AI. Simple, fast, and accurate.</p></div>
-<a class="btn" style="background: #fff; color: #9a3412; border-color: #fff; font-weight: bold;" href="https://tools.creativeautomate.in/jpg-to-excel/" target="_blank">Try JPG to Excel &rarr;</a></div></div></section>
+    <section id="rental" class="feature-band-section">
+      <div class="wrap">
+        <div class="band band-rental">
+          <div class="band-copy">
+            <h2>Rental System</h2>
+            <p>Manage bookings, rental dates, product availability, customer records, and payment tracking from one dedicated dashboard built for rental businesses.</p>
+          </div>
+          <a class="btn btn-p" href="https://rental.creativeautomate.in" target="_blank" rel="noopener">Open Rental System &rarr;</a>
+        </div>
+      </div>
+    </section>
 
-<section id="how"><div class="wrap"><h2>How it works</h2><p class="sub">Simple for you, automatic for us.</p>
-<div class="grid steps">
-<div class="card"><h3>Get your login</h3><p>We create your account and switch on the services you choose.</p></div>
-<div class="card"><h3>Upload &amp; submit</h3><p>Upload your data or documents, write your message, pick a time.</p></div>
-<div class="card"><h3>We run it</h3><p>Campaigns go out on schedule; documents are read and matched by AI.</p></div>
-<div class="card"><h3>Reports &amp; refunds</h3><p>Track detailed delivery status and download reports. Failed messages are credited back.</p></div>
-</div></div></section>
+    <section id="reconai" class="feature-band-section">
+      <div class="wrap">
+        <div class="band">
+          <div class="band-copy">
+            <h2>ReconAI</h2>
+            <p>Upload weighbridge (kanta) slips, purchase / sale bills and bilty. ReconAI reads them, matches each trip, flags mismatches for review and gives you a final Excel — handwritten and thermal-printer slips included.</p>
+          </div>
+          <a class="btn btn-p" href="https://wa.me/919468894759?text=Hi%2C%20I%20want%20a%20ReconAI%20demo">Book a ReconAI demo</a>
+        </div>
+      </div>
+    </section>
 
-<section id="contact" class="contact"><div class="wrap"><h2>Contact</h2><p class="sub">Talk to us for a demo, pricing or a custom requirement.</p>
-<div class="grid">
-<div class="card"><h3>WhatsApp / Call</h3><p><a href="https://wa.me/919468894759">+91 94688 94759</a></p></div>
-<div class="card"><h3>Email</h3><p><a href="mailto:contact@creativeautomate.in">contact@creativeautomate.in</a></p></div>
-<div class="card"><h3>Office</h3><p>Creative Automate<br>26, Suman Vihar First, Bundi Road, Kunadi, Kota, Rajasthan 324008, India</p></div>
-<div class="card"><h3>Already a customer?</h3><p><a href="https://app.creativeautomate.in">Login to your panel &rarr;</a></p></div>
-</div>
-</div></section>
-</main><footer><div class="wrap"><span>&copy; 2026 Creative Automate<br>26, Suman Vihar First, Bundi Road, Kunadi, Kota, Rajasthan 324008, India &middot; +91 94688 94759 &middot; <a href="mailto:contact@creativeautomate.in">contact@creativeautomate.in</a></span>
-<span><a href="/privacy.html">Privacy Policy</a> &middot; <a href="/terms.html">Terms</a> &middot; <a href="/data-deletion.html">Data Deletion</a></span></div></footer></body></html>
+    <section id="tools" class="feature-band-section" style="padding-bottom: 56px;">
+      <div class="wrap">
+        <div class="band" style="background: linear-gradient(135deg, #ea580c 0%, #9a3412 100%);">
+          <div class="band-copy">
+            <h2>JPG to Excel Tool</h2>
+            <p style="color: #ffedd5;">Instantly convert your images, bills, and tables into editable Excel spreadsheets using AI. Simple, fast, and accurate.</p>
+          </div>
+          <a class="btn" style="background: #fff; color: #9a3412; border-color: #fff; font-weight: bold;" href="https://tools.creativeautomate.in/jpg-to-excel/" target="_blank" rel="noopener">Try JPG to Excel &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="how">
+      <div class="wrap">
+        <h2>How it works</h2>
+        <p class="sub">Simple for you, automatic for us.</p>
+        <div class="grid steps">
+          <div class="card">
+            <h3>Get your login</h3>
+            <p>We create your account and switch on the services you choose.</p>
+          </div>
+          <div class="card">
+            <h3>Upload &amp; submit</h3>
+            <p>Upload your data or documents, write your message, pick a time.</p>
+          </div>
+          <div class="card">
+            <h3>We run it</h3>
+            <p>Campaigns go out on schedule; documents are read and matched by AI.</p>
+          </div>
+          <div class="card">
+            <h3>Reports &amp; refunds</h3>
+            <p>Track detailed delivery status and download reports. Failed messages are credited back.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="contact">
+      <div class="wrap">
+        <h2>Contact</h2>
+        <p class="sub">Talk to us for a demo, pricing or a custom requirement.</p>
+        <div class="grid">
+          <div class="card">
+            <h3>WhatsApp / Call</h3>
+            <p><a href="https://wa.me/919468894759">+91 94688 94759</a></p>
+          </div>
+          <div class="card">
+            <h3>Email</h3>
+            <p><a href="mailto:contact@creativeautomate.in">contact@creativeautomate.in</a></p>
+          </div>
+          <div class="card">
+            <h3>Office</h3>
+            <p>Creative Automate<br>26, Suman Vihar First, Bundi Road, Kunadi, Kota, Rajasthan 324008, India</p>
+          </div>
+          <div class="card">
+            <h3>Already a customer?</h3>
+            <p><a href="https://app.creativeautomate.in">Login to your panel &rarr;</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>&copy; 2026 Creative Automate<br>26, Suman Vihar First, Bundi Road, Kunadi, Kota, Rajasthan 324008, India &middot; +91 94688 94759 &middot; <a href="mailto:contact@creativeautomate.in">contact@creativeautomate.in</a></span>
+      <span><a href="/privacy.html">Privacy Policy</a> &middot; <a href="/terms.html">Terms</a> &middot; <a href="/data-deletion.html">Data Deletion</a></span>
+    </div>
+  </footer>
+</body>
+</html>
